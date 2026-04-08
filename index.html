@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mestre de Inglês</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+    }
+    .container {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 10px auto;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body><header>Mestre de Inglês</header><div class="container">  <div class="card" id="lesson">
+    <h2>Lição</h2>
+    <p id="word">Carregando...</p>
+    <input type="text" id="answer" placeholder="Digite a tradução">
+    <br>
+    <button onclick="checkAnswer()">Verificar</button>
+    <p id="result"></p>
+  </div>  <div class="card">
+    <h2>Pontuação</h2>
+    <p id="score">0</p>
+  </div></div><script>
+  const lessons = [
+    { en: "Hello", pt: "Olá" },
+    { en: "Goodbye", pt: "Adeus" },
+    { en: "Thank you", pt: "Obrigado" },
+    { en: "Dog", pt: "Cão" },
+    { en: "House", pt: "Casa" }
+  ];
+
+  let current = 0;
+  let score = 0;
+
+  function loadLesson() {
+    document.getElementById("word").innerText = lessons[current].en;
+    document.getElementById("answer").value = "";
+    document.getElementById("result").innerText = "";
+  }
+
+  function checkAnswer() {
+    const userAnswer = document.getElementById("answer").value.toLowerCase();
+    const correct = lessons[current].pt.toLowerCase();
+
+    if (userAnswer === correct) {
+      document.getElementById("result").innerText = "Correto!";
+      score++;
+    } else {
+      document.getElementById("result").innerText = "Errado! Correto: " + correct;
+    }
+
+    document.getElementById("score").innerText = score;
+
+    current = (current + 1) % lessons.length;
+
+    setTimeout(loadLesson, 1500);
+  }
+
+  loadLesson();
+</script></body>
+</html>
